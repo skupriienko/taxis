@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.1] - 2026-12-08
+
+### Added
+- Added `docs/spec.md`, `examples/01_quickstart.py`, and `CHANGELOG.md`.
+- Added version badge, `## Technical Architecture & Specialist Reference`, and `## Maintainer` sections to `README.md`.
+
+### Changed
+- Bumped version to `1.0.1` across `pyproject.toml`, `src/taxis/__init__.py`, `rust/Cargo.toml`, and `README.md`.
+- Updated `pyproject.toml` description to state concrete orchestration pains solved.

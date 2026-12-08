@@ -31,7 +31,7 @@ from .rust_core import (
 SUPPORTED_PROTOCOL_VERSIONS = ("2026-07-28", "2025-11-25", "2024-11-05")
 MAX_STDIN_LINE_BYTES = 4_194_304
 SERVER_NAME = "taxis-mcp"
-SERVER_VERSION = "1.0.0"
+SERVER_VERSION = "1.0.1"
 
 MCP_TOOLS: tuple[dict[str, Any], ...] = (
     {

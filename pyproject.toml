@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "taxis"
-version = "1.0.0"
-description = "Zero-dependency multi-agent cognitive taxonomy, Rezaei BWM capability weighting, Bernstein non-overlap verification, Zwicky morphological coverage, and wave packing engine with Pure Safe Rust core, CLI, and MCP server."
+version = "1.0.1"
+description = "Prevents multi-agent file-write collisions and role overlap with Rezaei BWM capability weighting, Bernstein non-overlap verification, Zwicky coverage, and a Pure Safe Rust wave packer."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
