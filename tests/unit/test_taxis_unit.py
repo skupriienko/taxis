@@ -38,7 +38,7 @@ CYRILLIC_RE = re.compile(r"[\u0400-\u04FF]")
 
 
 def test_version_and_public_exports() -> None:
-    assert taxis.__version__ == "1.0.0"
+    assert taxis.__version__ == "1.0.1"
     assert len(CANONICAL_28_ROLES) == 28
     assert len(ROLES_BY_ID) == 28
     bundle = export_registry_bundle()

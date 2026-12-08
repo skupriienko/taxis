@@ -1,6 +1,10 @@
 # Taxis
 
-**Zero-dependency multi-agent cognitive taxonomy, Rezaei BWM capability weighting, Bernstein non-overlap verification, Zwicky morphological coverage, and wave packing engine with a Pure Safe Rust core, CLI, and MCP server.**
+[![Version](https://img.shields.io/badge/version-1.0.1-blue.svg)](https://github.com/skupriienko/taxis/releases)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+
+Parallel coding agents frequently collide on the same files, duplicate effort, or review their own patches. `taxis` prevents orchestration collisions with a deterministic 28-role cognitive taxonomy, Rezaei BWM capability weighting, Bernstein non-overlap verification, Zwicky morphological coverage, and a Pure Safe Rust (`#![forbid(unsafe_code)]`) wave packing engine, CLI, and MCP server.
 
 ---
 
@@ -186,8 +190,19 @@ pytest -W error tests
 
 ---
 
+## Technical Architecture & Specialist Reference
+
+- **Rezaei BWM Solver:** Solves the minimax linear program over the 6 cognitive axes (`BWM_AXES`) with consistency ratio (`CR`) diagnostics.
+- **Bernstein Conditions:** Verifies intra-wave write-after-write (WAW) and read-after-write/write-after-read (RAW/WAR) disjointness plus cross-wave `author != verifier` isolation.
+- **Pure-Safe Rust Worker:** `rust/Cargo.toml` (`#![forbid(unsafe_code)]`) builds `taxis-worker` with exact pure-Python parity (`TAXIS_DISABLE_RUST=1`).
+- **Specifications:** See [docs/spec.md](docs/spec.md).
+
 ## When NOT to Use
 
 - **Single-step trivial tasks**: If a task touches one file with no ambiguity or verification conflict, invoke a single operator directly rather than compiling a multi-wave orchestration map.
 - **General runtime agent execution**: `taxis` is a planning, capability-weighting, role-routing, and non-overlap verification engine; it does not host LLM inference loops or network transport.
 - **Unbounded dynamic persona generation**: `taxis` enforces a curated, orthogonal 28-role taxonomy with distinct BWM/Zwicky niches rather than ad-hoc duplicate role proliferation.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
