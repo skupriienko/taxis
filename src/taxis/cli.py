@@ -327,9 +327,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if cmd == "export-agents":
-        role_ids = [str(x) for x in _load_json_or_file(args.roles)] if args.roles else None
+        export_role_ids = [str(x) for x in _load_json_or_file(args.roles)] if args.roles else None
         res = _export_agents_payload(
-            role_ids=role_ids,
+            role_ids=export_role_ids,
             host=args.host,
             output_dir=args.output_dir,
         )

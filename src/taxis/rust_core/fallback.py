@@ -112,7 +112,7 @@ def _norm_dep_list(raw: Any) -> list[str]:
 
 def ping() -> dict[str, Any]:
     """Return health/version status matching the Rust worker ``ping`` op."""
-    return {"pong": True, "status": "ok", "version": "1.0.1"}
+    return {"pong": True, "status": "ok", "version": "1.0.2"}
 
 
 def normalize_bwm_payload(
