@@ -30,7 +30,10 @@ def test_fuzz_mcp_stdio_malformed_and_oversized_lines() -> None:
                         "jsonrpc": "2.0",
                         "id": i,
                         "method": "tools/call",
-                        "params": {"name": "taxis_inspect_role", "arguments": {"role_id": "invalid"}},
+                        "params": {
+                            "name": "taxis_inspect_role",
+                            "arguments": {"role_id": "invalid"},
+                        },
                     }
                 )
             )

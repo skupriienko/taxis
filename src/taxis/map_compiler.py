@@ -214,9 +214,7 @@ def compile_orchestration_map(
             write_hint,
         )
         write_needed = (
-            bool(raw_write)
-            if raw_write is not None
-            else (phase == CognitivePhase.EXECUTION)
+            bool(raw_write) if raw_write is not None else (phase == CognitivePhase.EXECUTION)
         )
         domain = item.get("domain")
         target_id = str(item.get("target_id") or item.get("target") or step_id)
@@ -477,7 +475,7 @@ def compile_orchestration_map(
 
 
 def export_agent_markdown(role: SubagentRole, host: str = "antigravity") -> str:
-    """Export an Antigravity or platform agent markdown specification with all 9 sections."""
+    """Export an Antigravity or generic agent markdown specification with all 9 sections."""
     host_norm = host.strip().lower()
     bwm_result = solve_role_bwm(role)
     weights = bwm_result["weights"]

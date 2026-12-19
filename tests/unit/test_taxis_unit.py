@@ -38,7 +38,7 @@ CYRILLIC_RE = re.compile(r"[\u0400-\u04FF]")
 
 
 def test_version_and_public_exports() -> None:
-    assert taxis.__version__ == "1.0.2"
+    assert taxis.__version__ == "1.0.3"
     assert len(CANONICAL_28_ROLES) == 28
     assert len(ROLES_BY_ID) == 28
     bundle = export_registry_bundle()
@@ -309,9 +309,9 @@ def test_compile_orchestration_map_disjoint_waves_and_author_verifier_isolation(
 
 def test_export_agent_markdown_has_frontmatter_and_9_sections() -> None:
     role = get_role("dialectical-arbiter")
-    md = export_agent_markdown(role, host="platform")
+    md = export_agent_markdown(role, host="generic")
     assert "name: dialectical-arbiter" in md
-    assert "host: platform" in md
+    assert "host: generic" in md
     assert "inheritCustomizations: false" in md
     assert "## 1. Identity & Cognitive Phase" in md
     assert "## 9. Strengths, Weaknesses & Tooling" in md

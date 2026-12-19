@@ -24,9 +24,7 @@ _SCORE_ST = st.integers(min_value=1, max_value=9).map(float)
     best_idx=st.integers(min_value=0, max_value=5),
     worst_idx=st.integers(min_value=0, max_value=5),
 )
-def test_bwm_weights_simplex_and_bounds(
-    scores: list[float], best_idx: int, worst_idx: int
-) -> None:
+def test_bwm_weights_simplex_and_bounds(scores: list[float], best_idx: int, worst_idx: int) -> None:
     if best_idx == worst_idx:
         worst_idx = (best_idx + 1) % 6
     criteria = list(BWM_AXES)

@@ -185,7 +185,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p_exp = sub.add_parser(
         "export-agents",
-        help="Export Antigravity or platform agent Markdown files for canonical roles",
+        help="Export Antigravity or generic agent Markdown files for canonical roles",
     )
     p_exp.add_argument("--roles", default=None, help="Optional CSV or JSON list of role IDs")
     p_exp.add_argument("--host", default="antigravity")

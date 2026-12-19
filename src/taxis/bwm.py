@@ -147,7 +147,9 @@ def _get_rust_fn(name: str) -> Any | None:
     return getattr(rust_core, name, None)
 
 
-def _to_pairwise_vectors(preferences: dict[str, float]) -> tuple[str, str, list[float], list[float]]:
+def _to_pairwise_vectors(
+    preferences: dict[str, float],
+) -> tuple[str, str, list[float], list[float]]:
     scores = [float(preferences[axis]) for axis in BWM_AXES]
     best_idx = max(range(len(BWM_AXES)), key=lambda i: (scores[i], -i))
     worst_idx = min(range(len(BWM_AXES)), key=lambda i: (scores[i], i))
@@ -360,7 +362,9 @@ def _try_rust_bwm(
 
 
 @lru_cache(maxsize=128)
-def _solve_bwm_cached(prefs_key: tuple[float, ...]) -> tuple[tuple[float, ...], float, str, str, float, str]:
+def _solve_bwm_cached(
+    prefs_key: tuple[float, ...],
+) -> tuple[tuple[float, ...], float, str, str, float, str]:
     preferences = {axis: prefs_key[i] for i, axis in enumerate(BWM_AXES)}
     best_axis, worst_axis, a_b, a_w = _to_pairwise_vectors(preferences)
     best_idx = BWM_AXES.index(best_axis)
@@ -495,7 +499,9 @@ def analyze_roster_zwicky_diversity(
     for i in range(n):
         for j in range(i + 1, n):
             d_bwm = math.sqrt(
-                sum((weight_vectors[i][k] - weight_vectors[j][k]) ** 2 for k in range(len(BWM_AXES)))
+                sum(
+                    (weight_vectors[i][k] - weight_vectors[j][k]) ** 2 for k in range(len(BWM_AXES))
+                )
             )
             # Combine BWM weight distance with Zwicky categorical divergence
             cat_diff = 0.0
@@ -532,12 +538,14 @@ def analyze_roster_zwicky_diversity(
 
     rust_zwicky = _try_rust_zwicky(role_list)
     rust_non_overlap = _try_rust_non_overlap(role_list)
-    engine = "rust_core" if (rust_zwicky is not None or rust_non_overlap is not None) else "python_fallback"
+    engine = (
+        "rust_core"
+        if (rust_zwicky is not None or rust_non_overlap is not None)
+        else "python_fallback"
+    )
 
     non_overlap_ok = (
-        len(pref_tuples) == n
-        and len(zwicky_tuples) == n
-        and (pair_count == 0 or min_dist > 0.01)
+        len(pref_tuples) == n and len(zwicky_tuples) == n and (pair_count == 0 or min_dist > 0.01)
     )
 
     return {

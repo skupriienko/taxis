@@ -67,10 +67,34 @@ print(rec["role_id"], rec["score"])  # security-sentinel
 omap = taxis.compile_orchestration_map(
     goal="Refactor parser and verify security invariants",
     subtasks=[
-        {"step_id": "s1", "task": "Map parser call sites", "phase": "discovery", "target_id": "parser"},
-        {"step_id": "s2", "task": "Patch parser module", "phase": "execution", "target_id": "parser", "owned_paths": ["src/parser.py"], "depends_on": ["s1"]},
-        {"step_id": "s3", "task": "Patch cli module", "phase": "execution", "target_id": "cli", "owned_paths": ["src/cli.py"], "depends_on": ["s1"]},
-        {"step_id": "s4", "task": "Audit parser patch", "phase": "verification", "target_id": "parser"},
+        {
+            "step_id": "s1",
+            "task": "Map parser call sites",
+            "phase": "discovery",
+            "target_id": "parser",
+        },
+        {
+            "step_id": "s2",
+            "task": "Patch parser module",
+            "phase": "execution",
+            "target_id": "parser",
+            "owned_paths": ["src/parser.py"],
+            "depends_on": ["s1"],
+        },
+        {
+            "step_id": "s3",
+            "task": "Patch cli module",
+            "phase": "execution",
+            "target_id": "cli",
+            "owned_paths": ["src/cli.py"],
+            "depends_on": ["s1"],
+        },
+        {
+            "step_id": "s4",
+            "task": "Audit parser patch",
+            "phase": "verification",
+            "target_id": "parser",
+        },
     ],
 )
 print(omap.non_overlap_verified, omap.waves)
@@ -112,7 +136,7 @@ taxis compile-map --goal "Ship release v1.0.0" \
   --subtasks '[{"step_id":"d1","task":"Map codebase","phase":"discovery","target_id":"app"},{"step_id":"e1","task":"Patch module","phase":"execution","target_id":"app","owned_paths":["src/app.py"]}]' \
   --markdown
 
-# 7. Export Antigravity or platform agent Markdown files
+# 7. Export Antigravity or generic agent Markdown files
 taxis export-agents --host antigravity --output-dir ./exported_agents --json
 
 # 8. Benchmark Pure Safe Rust worker vs pure-Python fallback
@@ -138,7 +162,7 @@ Exposed 8 MCP tools:
 | `taxis_zwicky_diversity` | Compute Zwicky morphological box coverage and pairwise BWM capability diversity. |
 | `taxis_verify_overlap` | Verify Bernstein WAW/RAW/WAR non-overlap, phase isolation, and author-verifier separation. |
 | `taxis_compile_map` | Compile a goal and subtasks into a wave-packed, verified `AgentOrchestrationMap`. |
-| `taxis_export_agents` | Export Antigravity or platform agent Markdown specifications with YAML frontmatter. |
+| `taxis_export_agents` | Export Antigravity or generic agent Markdown specifications with YAML frontmatter. |
 | `taxis_benchmark` | Benchmark Pure Safe Rust worker vs pure-Python fallback latency. |
 
 ---

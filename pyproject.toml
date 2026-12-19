@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "taxis"
-version = "1.0.2"
+version = "1.0.3"
 description = "Prevents multi-agent file-write collisions and role overlap with Rezaei BWM capability weighting, Bernstein non-overlap verification, Zwicky coverage, and a Pure Safe Rust wave packer."
 readme = "README.md"
 authors = [

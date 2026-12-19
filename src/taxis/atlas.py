@@ -353,7 +353,7 @@ CANONICAL_28_ROLES: tuple[SubagentRole, ...] = (
         experience_tier=ExperienceTier.L6_PRINCIPAL,
         risk_door=RiskDoor.READ_ONLY,
         write_access=False,
-        tools=("read_file", "roster_plan_waves", "platform_concurrency_gate"),
+        tools=("read_file", "roster_plan_waves", "toolkit_concurrency_gate"),
         legacy_aliases=("wave-planner", "swarm-coordinator"),
     ),
     SubagentRole(
@@ -398,7 +398,7 @@ CANONICAL_28_ROLES: tuple[SubagentRole, ...] = (
         experience_tier=ExperienceTier.L5_SENIOR_SPECIALIST,
         risk_door=RiskDoor.TWO_WAY_DOOR,
         write_access=True,
-        tools=("read_file", "write_file", "edit_file", "platform_pdd_speckit_verify"),
+        tools=("read_file", "write_file", "edit_file", "toolkit_pdd_speckit_verify"),
         legacy_aliases=("sdd-curator", "spec-writer"),
     ),
     SubagentRole(
@@ -443,7 +443,7 @@ CANONICAL_28_ROLES: tuple[SubagentRole, ...] = (
         experience_tier=ExperienceTier.L5_SENIOR_SPECIALIST,
         risk_door=RiskDoor.READ_ONLY,
         write_access=False,
-        tools=("read_file", "platform_catalog_search", "platform_mcp_chain"),
+        tools=("read_file", "toolkit_catalog_search", "toolkit_mcp_chain"),
         legacy_aliases=("commands-curator", "mcp-router"),
     ),
     # =========================================================================
@@ -491,7 +491,7 @@ CANONICAL_28_ROLES: tuple[SubagentRole, ...] = (
         experience_tier=ExperienceTier.L7_FELLOW,
         risk_door=RiskDoor.READ_ONLY,
         write_access=False,
-        tools=("read_file", "platform_decision_crucible", "platform_code_graph_impact"),
+        tools=("read_file", "toolkit_decision_crucible", "toolkit_code_graph_impact"),
         legacy_aliases=("system-architect", "meta-architect"),
     ),
     SubagentRole(
@@ -671,7 +671,7 @@ CANONICAL_28_ROLES: tuple[SubagentRole, ...] = (
         experience_tier=ExperienceTier.L6_PRINCIPAL,
         risk_door=RiskDoor.TWO_WAY_DOOR,
         write_access=False,
-        tools=("read_file", "platform_harness_audit", "platform_self_tuning"),
+        tools=("read_file", "toolkit_harness_audit", "toolkit_self_tuning"),
         legacy_aliases=("meta-harness-engineer", "self-tuner"),
     ),
     SubagentRole(
@@ -809,7 +809,7 @@ CANONICAL_28_ROLES: tuple[SubagentRole, ...] = (
         experience_tier=ExperienceTier.L5_SENIOR_SPECIALIST,
         risk_door=RiskDoor.TWO_WAY_DOOR,
         write_access=True,
-        tools=("read_file", "write_file", "edit_file", "run_command", "platform_classic_tdd"),
+        tools=("read_file", "write_file", "edit_file", "run_command", "toolkit_classic_tdd"),
         legacy_aliases=("test-author", "qa-engineer"),
     ),
     SubagentRole(
@@ -1082,7 +1082,7 @@ CANONICAL_28_ROLES: tuple[SubagentRole, ...] = (
         experience_tier=ExperienceTier.L6_PRINCIPAL,
         risk_door=RiskDoor.READ_ONLY,
         write_access=False,
-        tools=("read_file", "grep_search", "platform_security_gate", "platform_gate0_inspect"),
+        tools=("read_file", "grep_search", "toolkit_security_gate", "toolkit_gate0_inspect"),
         legacy_aliases=("appsec-auditor", "gate0-sentinel"),
     ),
     SubagentRole(
@@ -1127,7 +1127,7 @@ CANONICAL_28_ROLES: tuple[SubagentRole, ...] = (
         experience_tier=ExperienceTier.L5_SENIOR_SPECIALIST,
         risk_door=RiskDoor.READ_ONLY,
         write_access=False,
-        tools=("read_file", "platform_visual_ui_review", "run_command"),
+        tools=("read_file", "toolkit_visual_ui_review", "run_command"),
         legacy_aliases=("ui-reviewer", "a11y-auditor"),
     ),
     SubagentRole(
@@ -1217,7 +1217,7 @@ CANONICAL_28_ROLES: tuple[SubagentRole, ...] = (
         experience_tier=ExperienceTier.L7_FELLOW,
         risk_door=RiskDoor.READ_ONLY,
         write_access=False,
-        tools=("read_file", "platform_skill_eval", "platform_evidence_review"),
+        tools=("read_file", "toolkit_skill_eval", "toolkit_evidence_review"),
         legacy_aliases=("benchmark-judge", "rubric-auditor"),
     ),
     SubagentRole(
@@ -1307,7 +1307,7 @@ CANONICAL_28_ROLES: tuple[SubagentRole, ...] = (
         experience_tier=ExperienceTier.L7_FELLOW,
         risk_door=RiskDoor.ONE_WAY_DOOR,
         write_access=False,
-        tools=("read_file", "run_command", "platform_evidence_review"),
+        tools=("read_file", "run_command", "toolkit_evidence_review"),
         legacy_aliases=("release-manager", "semver-gatekeeper"),
     ),
 )

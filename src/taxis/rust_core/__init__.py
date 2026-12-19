@@ -132,7 +132,11 @@ def benchmark_backends(iterations: int = 200) -> dict[str, Any]:
             "write_paths": ["docs/spec.md"],
             "read_paths": ["README.md"],
             "target_id": "module-a",
-            "bwm_weights": {"structural_planning": 0.5, "deep_reasoning": 0.3, "breadth_recon": 0.2},
+            "bwm_weights": {
+                "structural_planning": 0.5,
+                "deep_reasoning": 0.3,
+                "breadth_recon": 0.2,
+            },
         },
         {
             "agent_id": "scout-1",
@@ -143,7 +147,11 @@ def benchmark_backends(iterations: int = 200) -> dict[str, Any]:
             "write_paths": ["scratch/map.json"],
             "read_paths": ["src/app.py"],
             "target_id": "module-b",
-            "bwm_weights": {"breadth_recon": 0.6, "deep_reasoning": 0.2, "adversarial_skepticism": 0.2},
+            "bwm_weights": {
+                "breadth_recon": 0.6,
+                "deep_reasoning": 0.2,
+                "adversarial_skepticism": 0.2,
+            },
         },
     ]
     sample_profiles = [
