@@ -39,7 +39,10 @@ def test_cli_all_subcommands_end_to_end(tmp_path: Path, capsys) -> None:
     bwm_role = json.loads(capsys.readouterr().out)
     assert bwm_role["best_axis"] == "deep_reasoning"
 
-    assert cli_main(["bwm", "--task", "Audit CWE security flaws", "--phase", "verification", "--json"]) == 0
+    assert (
+        cli_main(["bwm", "--task", "Audit CWE security flaws", "--phase", "verification", "--json"])
+        == 0
+    )
     bwm_task = json.loads(capsys.readouterr().out)
     assert bwm_task["role_id"] == "security-sentinel"
 
@@ -260,7 +263,7 @@ def test_mcp_stdio_all_8_tools_initialize_and_line_guard() -> None:
             "method": "tools/call",
             "params": {
                 "name": "taxis_export_agents",
-                "arguments": {"role_id": "release-governor", "host": "tokqor"},
+                "arguments": {"role_id": "release-governor", "host": "generic"},
             },
         },
         {

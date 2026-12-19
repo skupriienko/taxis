@@ -190,9 +190,7 @@ def solve_bwm(
     others_to_worst: Mapping[str, float],
 ) -> dict[str, Any]:
     """Solve Rezaei's linear/minimax Best-Worst Method via 60-step bisection."""
-    crit, b2o, o2w = normalize_bwm_payload(
-        criteria, best, worst, best_to_others, others_to_worst
-    )
+    crit, b2o, o2w = normalize_bwm_payload(criteria, best, worst, best_to_others, others_to_worst)
     n = len(crit)
     if n == 1:
         return {

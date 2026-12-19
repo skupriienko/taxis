@@ -160,7 +160,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
     {
         "name": "taxis_export_agents",
         "description": (
-            "Export Antigravity or TOKQOR agent Markdown definitions with YAML frontmatter "
+            "Export Antigravity or generic agent Markdown definitions with YAML frontmatter "
             "and 9 structured cognitive sections for canonical roles."
         ),
         "inputSchema": {
@@ -347,7 +347,11 @@ def handle_tool_call(name: str, args: dict[str, Any]) -> dict[str, Any]:
             box = score_zwicky_box_raw(args["profiles"], backend=backend)
             return {"ok": True, **box}
         raw_ids = args.get("role_ids")
-        roles = [get_role(str(rid)) for rid in raw_ids] if raw_ids is not None else list(CANONICAL_28_ROLES)
+        roles = (
+            [get_role(str(rid)) for rid in raw_ids]
+            if raw_ids is not None
+            else list(CANONICAL_28_ROLES)
+        )
         diversity = analyze_roster_zwicky_diversity(roles)
         box = score_zwicky_box_raw(_roles_to_zwicky_profiles(roles), backend=backend)
         return {"ok": True, **diversity, "zwicky_box": box}
@@ -477,7 +481,11 @@ def serve_mcp_stdio(stdin: IO[str] | None = None, stdout: IO[str] | None = None)
         try:
             req = json.loads(line)
         except json.JSONDecodeError:
-            err = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}
+            err = {
+                "jsonrpc": "2.0",
+                "id": None,
+                "error": {"code": -32700, "message": "Parse error"},
+            }
             out_stream.write(json.dumps(err) + "\n")
             out_stream.flush()
             continue

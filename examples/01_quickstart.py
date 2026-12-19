@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Quickstart example for taxis: role lookup, BWM solving, and Bernstein-disjoint wave packing."""
+
 from __future__ import annotations
 
 import taxis
@@ -21,7 +22,12 @@ def main() -> None:
     omap = taxis.compile_orchestration_map(
         goal="Refactor parser and verify security invariants",
         subtasks=[
-            {"step_id": "s1", "task": "Map parser call sites", "phase": "discovery", "target_id": "parser"},
+            {
+                "step_id": "s1",
+                "task": "Map parser call sites",
+                "phase": "discovery",
+                "target_id": "parser",
+            },
             {
                 "step_id": "s2",
                 "task": "Patch parser module",
@@ -38,7 +44,12 @@ def main() -> None:
                 "owned_paths": ["src/cli.py"],
                 "depends_on": ["s1"],
             },
-            {"step_id": "s4", "task": "Audit parser patch", "phase": "verification", "target_id": "parser"},
+            {
+                "step_id": "s4",
+                "task": "Audit parser patch",
+                "phase": "verification",
+                "target_id": "parser",
+            },
         ],
     )
     assert omap.non_overlap_verified
