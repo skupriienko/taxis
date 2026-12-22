@@ -12,7 +12,7 @@ def main() -> None:
     t0 = time.perf_counter()
     for _ in range(50):
         res = taxis.solve_role_bwm(role)
-        assert "best_axis" in res  # noqa: S101
+        assert "best_axis" in res
     dt_ms = (time.perf_counter() - t0) * 1000.0
     print(f"50 BWM solves completed in {dt_ms:.2f} ms")
 

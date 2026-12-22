@@ -40,7 +40,7 @@ def main() -> None:
             },
         ],
     )
-    assert omap.non_overlap_verified  # noqa: S101
+    assert omap.non_overlap_verified
     print("Compiled waves:", len(omap.waves), "non_overlap:", omap.non_overlap_verified)
 
 

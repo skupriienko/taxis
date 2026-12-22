@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 from typing import IO, Any
 
@@ -31,7 +33,7 @@ from .rust_core import (
 SUPPORTED_PROTOCOL_VERSIONS = ("2026-07-28", "2025-11-25", "2024-11-05")
 MAX_STDIN_LINE_BYTES = 4_194_304
 SERVER_NAME = "taxis-mcp"
-SERVER_VERSION = "1.0.2"
+SERVER_VERSION = "1.0.4"
 
 MCP_TOOLS: tuple[dict[str, Any], ...] = (
     {
@@ -498,8 +500,14 @@ def serve_mcp_stdio(stdin: IO[str] | None = None, stdout: IO[str] | None = None)
     return 0
 
 
-def main() -> int:
+def main(argv: Sequence[str] | None = None) -> int:
     """Entry point for the ``taxis-mcp`` stdio server."""
+    parser = argparse.ArgumentParser(
+        prog="taxis-mcp",
+        description="Zero-dependency 8-tool Stdio JSON-RPC 2.0 MCP server for taxis.",
+    )
+    parser.add_argument("--version", action="version", version=f"{SERVER_NAME} {SERVER_VERSION}")
+    parser.parse_args(argv)
     return serve_mcp_stdio()
 
 

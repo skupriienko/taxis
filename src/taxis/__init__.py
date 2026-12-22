@@ -40,7 +40,7 @@ from .rust_core import (
     verify_non_overlap_raw,
 )
 
-__version__ = "1.0.3"
+__version__ = "1.0.4"
 
 __all__ = [
     "ALIASES_TO_ID",
